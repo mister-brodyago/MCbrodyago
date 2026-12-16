@@ -1,0 +1,60 @@
+name: Deploy BRODYAGO to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate static assets
+        run: |
+          set -e
+          for f in index.html styles.css app.js data.js favicon.svg .nojekyll; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+          node --check app.js
+          node --check data.js
+          node scripts/check.mjs
+          echo "Static app OK"
+
+      - name: Build static site
+        run: |
+          mkdir -p _site/docs
+          cp index.html styles.css app.js data.js favicon.svg .nojekyll _site/
+          cp docs/PROJECT.md docs/blueprint.svg _site/docs/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

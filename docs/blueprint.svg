@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" role="img" aria-labelledby="bpTitle bpDesc">
+  <title id="bpTitle">BRODYAGO — картинка проекта</title>
+  <desc id="bpDesc">Продуктовый план: социальный слой, музыкальный каталог и виниловый проигрыватель, модули приложения и архитектура на GitHub Pages.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0f"/><stop offset=".55" stop-color="#0d0d16"/><stop offset="1" stop-color="#0a0a12"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd60a" stop-opacity=".28"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f472b6" stop-opacity=".2"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="labelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd60a"/><stop offset="1" stop-color="#ffb800"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171722"/><stop offset="1" stop-color="#12121c"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <style>
+      .sans{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif}
+      .mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+      .muted{fill:#9a9ab0}.faint{fill:#6d6d85}
+      .gold{fill:#ffd60a}.white{fill:#f4f4f8}.cyan{fill:#22d3ee}.pink{fill:#f472b6}
+      .card{fill:url(#cardGrad);stroke:#2a2a3c;stroke-width:1.2}
+      .hair{stroke:#2a2a3c;stroke-width:1.2;fill:none}
+      .cap{font-size:11px;font-weight:800;letter-spacing:2.4px}
+      .h2{font-size:17px;font-weight:800}
+      .body{font-size:12.5px}
+      .tiny{font-size:10.5px}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1060" fill="url(#bg)"/>
+  <rect width="1600" height="1060" fill="url(#grid)"/>
+  <ellipse cx="300" cy="120" rx="420" ry="260" fill="url(#glowGold)" filter="url(#soft)"/>
+  <ellipse cx="1340" cy="300" rx="360" ry="300" fill="url(#glowPink)" filter="url(#soft)"/>
+
+  <!-- Header -->
+  <g class="sans">
+    <circle cx="86" cy="72" r="26" fill="#0b0b0f" stroke="#3a3a4e" stroke-width="2"/>
+    <circle cx="86" cy="72" r="19" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1" stroke-dasharray="1 3"/>
+    <circle cx="86" cy="72" r="8" fill="url(#labelGrad)"/>
+    <circle cx="86" cy="72" r="1.6" fill="#0a0a0f"/>
+    <text x="126" y="70" class="white" style="font-size:30px;font-weight:900;letter-spacing:.5px">BRODYAGO</text>
+    <text x="126" y="94" class="muted body">Соцсеть для рэперов · музыка · винил</text>
+    <text x="1544" y="66" text-anchor="end" class="gold cap">PRODUCT BLUEPRINT</text>
+    <text x="1544" y="86" text-anchor="end" class="faint mono tiny">v1.0 · 2026 · GitHub Pages</text>
+    <line x1="56" y1="116" x2="1544" y2="116" stroke="#2a2a3c"/>
+  </g>
+
+  <!-- Three pillars -->
+  <g class="sans">
+    <text x="56" y="152" class="muted cap">ТРИ ОПОРЫ</text>
+
+    <rect x="56" y="168" width="300" height="148" rx="18" class="card"/>
+    <rect x="76" y="188" width="34" height="34" rx="10" fill="#ffd60a" fill-opacity=".14"/>
+    <text x="93" y="211" text-anchor="middle" style="font-size:17px">👥</text>
+    <text x="120" y="204" class="white h2">Социальный слой</text>
+    <text x="120" y="222" class="faint tiny">SoundCloud DNA</text>
+    <text x="76" y="254" class="muted body">Лента, репосты, комменты</text>
+    <text x="76" y="274" class="muted body">к таймкоду трека, сторис.</text>
+    <text x="76" y="298" class="gold tiny">Liked by your crew · Trackwall</text>
+
+    <rect x="56" y="330" width="300" height="148" rx="18" class="card"/>
+    <rect x="76" y="350" width="34" height="34" rx="10" fill="#22d3ee" fill-opacity=".14"/>
+    <text x="93" y="373" text-anchor="middle" style="font-size:17px">🎧</text>
+    <text x="120" y="366" class="white h2">Музыка</text>
+    <text x="120" y="384" class="faint tiny">Spotify + Bandcamp DNA</text>
+    <text x="76" y="416" class="muted body">Каталог, поиск, фильтры</text>
+    <text x="76" y="436" class="muted body">жанр/настроение, чарты,</text>
+    <text x="76" y="460" class="gold tiny">плейлисты, очередь, лайки</text>
+
+    <rect x="56" y="492" width="300" height="148" rx="18" class="card"/>
+    <rect x="76" y="512" width="34" height="34" rx="10" fill="#f472b6" fill-opacity=".14"/>
+    <text x="93" y="535" text-anchor="middle" style="font-size:17px">💿</text>
+    <text x="120" y="528" class="white h2">Винил</text>
+    <text x="120" y="546" class="faint tiny">Signature UX</text>
+    <text x="76" y="578" class="muted body">33⅓ RPM, борозды, тонарм,</text>
+    <text x="76" y="598" class="muted body">скретч мышью, спектр,</text>
+    <text x="76" y="622" class="gold tiny">синхронный текст, Web Audio</text>
+  </g>
+
+  <!-- Center mockup -->
+  <g class="sans">
+    <rect x="390" y="146" width="780" height="494" rx="24" fill="#101019" stroke="#33334a" stroke-width="1.4"/>
+    <!-- top bar -->
+    <rect x="390" y="146" width="780" height="52" rx="24" fill="#15151f"/>
+    <rect x="390" y="176" width="780" height="22" fill="#15151f"/>
+    <circle cx="418" cy="172" r="5" fill="#ff5f57"/><circle cx="435" cy="172" r="5" fill="#febc2e"/><circle cx="452" cy="172" r="5" fill="#28c840"/>
+    <circle cx="492" cy="172" r="11" fill="#0b0b0f" stroke="#3a3a4e"/>
+    <circle cx="492" cy="172" r="3.6" fill="#ffd60a"/>
+    <text x="512" y="177" class="white" style="font-size:12px;font-weight:900;letter-spacing:.6px">BRODYAGO</text>
+    <rect x="640" y="160" width="250" height="24" rx="12" fill="#0f0f18" stroke="#2a2a3c"/>
+    <text x="656" y="176" class="faint tiny">🔍 треки, рэперы, плейлисты…</text>
+    <rect x="1000" y="160" width="98" height="24" rx="12" fill="#ffd60a"/>
+    <text x="1049" y="176" text-anchor="middle" fill="#111" style="font-size:10.5px;font-weight:800">＋ Загрузить</text>
+    <circle cx="1130" cy="172" r="11" fill="#1b1b28" stroke="#2a2a3c"/><text x="1130" y="176" text-anchor="middle" style="font-size:9px">🔔</text>
+
+    <!-- vinyl -->
+    <rect x="414" y="218" width="330" height="398" rx="18" fill="#0d0d16" stroke="#262638"/>
+    <text x="434" y="246" class="gold tiny mono">NOW SPINNING · 33⅓ RPM</text>
+    <text x="434" y="274" class="white" style="font-size:22px;font-weight:900">Восток</text>
+    <text x="434" y="293" class="muted body">MC Brodyago · 92 BPM</text>
+
+    <circle cx="579" cy="416" r="120" fill="#08080c" stroke="#3a3a4e" stroke-width="2"/>
+    <circle cx="579" cy="416" r="112" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="1" stroke-dasharray="1 3"/>
+    <circle cx="579" cy="416" r="99" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1" stroke-dasharray="1 4"/>
+    <circle cx="579" cy="416" r="86" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1" stroke-dasharray="1 4"/>
+    <circle cx="579" cy="416" r="72" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1" stroke-dasharray="1 4"/>
+    <circle cx="579" cy="416" r="46" fill="url(#labelGrad)"/>
+    <text x="579" y="408" text-anchor="middle" style="font-size:17px">🌅</text>
+    <text x="579" y="425" text-anchor="middle" fill="#111" style="font-size:9px;font-weight:900;letter-spacing:.8px">ВОСТОК</text>
+    <text x="579" y="438" text-anchor="middle" fill="#6b4a00" style="font-size:6px;font-weight:800;letter-spacing:1px">BRODYAGO</text>
+    <circle cx="579" cy="416" r="4" fill="#e7e7ef" stroke="#555"/>
+    <path d="M660 300 L706 336 L688 452" fill="none" stroke="#b9b9c8" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="660" cy="300" r="17" fill="#252532" stroke="#4a4a5e" stroke-width="2"/>
+    <rect x="682" y="444" width="13" height="13" rx="3" fill="#ffd60a"/>
+
+    <!-- waveform -->
+    <g fill="#ffd60a" opacity=".8">
+      <rect x="434" y="566" width="4" height="14" rx="2"/><rect x="442" y="558" width="4" height="30" rx="2"/>
+      <rect x="450" y="550" width="4" height="46" rx="2"/><rect x="458" y="560" width="4" height="26" rx="2"/>
+      <rect x="466" y="552" width="4" height="42" rx="2"/><rect x="474" y="564" width="4" height="18" rx="2"/>
+      <rect x="482" y="554" width="4" height="38" rx="2"/><rect x="490" y="562" width="4" height="22" rx="2"/>
+      <rect x="498" y="548" width="4" height="50" rx="2"/><rect x="506" y="558" width="4" height="30" rx="2"/>
+      <rect x="514" y="552" width="4" height="42" rx="2"/><rect x="522" y="566" width="4" height="14" rx="2"/>
+      <rect x="530" y="556" width="4" height="34" rx="2"/><rect x="538" y="548" width="4" height="50" rx="2"/>
+      <rect x="546" y="562" width="4" height="22" rx="2"/><rect x="554" y="550" width="4" height="46" rx="2"/>
+      <rect x="562" y="560" width="4" height="26" rx="2"/><rect x="570" y="552" width="4" height="42" rx="2"/>
+      <rect x="578" y="564" width="4" height="18" rx="2"/><rect x="586" y="554" width="4" height="38" rx="2"/>
+      <rect x="594" y="558" width="4" height="30" rx="2"/><rect x="602" y="550" width="4" height="46" rx="2"/>
+      <rect x="610" y="562" width="4" height="22" rx="2"/><rect x="618" y="552" width="4" height="42" rx="2"/>
+      <rect x="626" y="566" width="4" height="14" rx="2"/><rect x="634" y="556" width="4" height="34" rx="2"/>
+      <rect x="642" y="548" width="4" height="50" rx="2"/><rect x="650" y="560" width="4" height="26" rx="2"/>
+      <rect x="658" y="552" width="4" height="42" rx="2"/><rect x="666" y="564" width="4" height="18" rx="2"/>
+      <rect x="674" y="554" width="4" height="38" rx="2"/><rect x="682" y="562" width="4" height="22" rx="2"/>
+      <rect x="690" y="550" width="4" height="46" rx="2"/><rect x="698" y="558" width="4" height="30" rx="2"/>
+    </g>
+    <text x="434" y="598" class="faint tiny mono">0:00 ──────●──────────── 3:24</text>
+
+    <!-- feed cards -->
+    <rect x="764" y="218" width="382" height="98" rx="16" class="card"/>
+    <circle cx="792" cy="248" r="17" fill="#ffd60a"/>
+    <text x="792" y="254" text-anchor="middle" style="font-size:14px">🎤</text>
+    <text x="818" y="245" class="white" style="font-size:12.5px;font-weight:800">MC Brodyago ✓</text>
+    <text x="818" y="261" class="faint tiny">@mcbrodyago · 2 ч</text>
+    <text x="782" y="289" class="muted body">«Восток» уже на виниле! Крутите громче 🌅</text>
+    <text x="782" y="306" class="gold tiny">❤️ 12,4K   🔁 3,2K   💬 2</text>
+
+    <rect x="764" y="328" width="382" height="82" rx="16" class="card"/>
+    <circle cx="792" cy="356" r="17" fill="#f472b6"/>
+    <text x="792" y="362" text-anchor="middle" style="font-size:14px">👑</text>
+    <text x="818" y="353" class="white" style="font-size:12.5px;font-weight:800">Grafitti Queen ✓</text>
+    <text x="818" y="369" class="faint tiny">@grafqueen · 5 ч</text>
+    <text x="782" y="396" class="muted body">«Стену» записала одним дублем. Без автотюна.</text>
+
+    <rect x="764" y="422" width="382" height="74" rx="16" class="card"/>
+    <circle cx="792" cy="450" r="17" fill="#22d3ee"/>
+    <text x="792" y="456" text-anchor="middle" style="font-size:14px">⚡</text>
+    <text x="818" y="447" class="white" style="font-size:12.5px;font-weight:800">Neon Flow ✓</text>
+    <text x="818" y="463" class="faint tiny">@neonflow · 8 ч</text>
+    <text x="782" y="487" class="muted body">Город не спит. 140 BPM и синты из 3 ночи.</text>
+
+    <rect x="764" y="508" width="382" height="38" rx="12" fill="#0f0f18" stroke="#2a2a3c"/>
+    <circle cx="786" cy="527" r="11" fill="#1b1b28"/><text x="786" y="531" text-anchor="middle" style="font-size:9px">🎧</text>
+    <text x="806" y="525" class="white tiny" style="font-weight:700">Сейчас играет: Восток</text>
+    <text x="806" y="538" class="faint" style="font-size:8.5px">MC Brodyago · из плейлиста «Казань»</text>
+    <text x="1130" y="531" text-anchor="end" class="gold" style="font-size:12px">▶</text>
+
+    <rect x="764" y="556" width="382" height="48" rx="14" fill="#111119" stroke="#2a2a3c"/>
+    <text x="778" y="576" class="white tiny" style="font-weight:800">Топ-10 недели</text>
+    <text x="778" y="592" class="muted" style="font-size:9px">1. Восток · 1,8M ▶   2. Неон · 1,5M ▶</text>
+    <text x="1130" y="584" text-anchor="end" class="gold" style="font-size:10px">ЧАРТЫ →</text>
+  </g>
+
+  <!-- Modules -->
+  <g class="sans">
+    <rect x="1200" y="146" width="344" height="494" rx="22" class="card"/>
+    <text x="1224" y="180" class="muted cap">МОДУЛИ</text>
+    <g>
+      <rect x="1224" y="198" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="216" class="white body" style="font-weight:700">🏠 Лента</text>
+      <text x="1240" y="232" class="faint tiny">все / crew / trending</text>
+      <text x="1500" y="224" text-anchor="end" class="gold tiny">01</text>
+    </g>
+    <g>
+      <rect x="1224" y="250" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="268" class="white body" style="font-weight:700">🎧 Музыка</text>
+      <text x="1240" y="284" class="faint tiny">поиск · жанр · настроение</text>
+      <text x="1500" y="276" text-anchor="end" class="gold tiny">02</text>
+    </g>
+    <g>
+      <rect x="1224" y="302" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="320" class="white body" style="font-weight:700">📈 Чарты</text>
+      <text x="1240" y="336" class="faint tiny">топ треков и артистов</text>
+      <text x="1500" y="328" text-anchor="end" class="gold tiny">03</text>
+    </g>
+    <g>
+      <rect x="1224" y="354" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="372" class="white body" style="font-weight:700">⚔️ Баттлы</text>
+      <text x="1240" y="388" class="faint tiny">голосование · VS · прогресс</text>
+      <text x="1500" y="380" text-anchor="end" class="gold tiny">04</text>
+    </g>
+    <g>
+      <rect x="1224" y="406" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="424" class="white body" style="font-weight:700">🎤 Рэперы</text>
+      <text x="1240" y="440" class="faint tiny">профили · подписки · теги</text>
+      <text x="1500" y="432" text-anchor="end" class="gold tiny">05</text>
+    </g>
+    <g>
+      <rect x="1224" y="458" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="476" class="white body" style="font-weight:700">＋ Загрузка</text>
+      <text x="1240" y="492" class="faint tiny">BPM · жанр · обложка</text>
+      <text x="1500" y="484" text-anchor="end" class="gold tiny">06</text>
+    </g>
+    <g>
+      <rect x="1224" y="510" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="528" class="white body" style="font-weight:700">🎛 Плеер</text>
+      <text x="1240" y="544" class="faint tiny">винил · спектр · очередь</text>
+      <text x="1500" y="536" text-anchor="end" class="gold tiny">07</text>
+    </g>
+    <g>
+      <rect x="1224" y="562" width="296" height="44" rx="12" fill="#12121c" stroke="#262638"/>
+      <text x="1240" y="580" class="white body" style="font-weight:700">📸 Сторис</text>
+      <text x="1240" y="596" class="faint tiny">24 часа · запуск трека</text>
+      <text x="1500" y="588" text-anchor="end" class="gold tiny">08</text>
+    </g>
+  </g>
+
+  <!-- Architecture -->
+  <g class="sans">
+    <text x="56" y="700" class="muted cap">АРХИТЕКТУРА · БЕЗ СБОРКИ · 100% STATIC</text>
+
+    <rect x="56" y="718" width="280" height="128" rx="16" class="card"/>
+    <text x="76" y="748" class="gold tiny mono">01 · UI</text>
+    <text x="76" y="772" class="white" style="font-size:14px;font-weight:800">HTML + CSS + JS</text>
+    <text x="76" y="794" class="muted tiny">Семантическая разметка,</text>
+    <text x="76" y="810" class="muted tiny">a11y, адаптив, reduced-motion</text>
+    <text x="76" y="832" class="faint tiny">index.html · styles.css · app.js</text>
+
+    <rect x="372" y="718" width="280" height="128" rx="16" class="card"/>
+    <text x="392" y="748" class="cyan tiny mono">02 · STATE</text>
+    <text x="392" y="772" class="white" style="font-size:14px;font-weight:800">localStorage</text>
+    <text x="392" y="794" class="muted tiny">Лайки, подписки, голоса,</text>
+    <text x="392" y="810" class="muted tiny">посты, загруженные треки</text>
+    <text x="392" y="832" class="faint tiny">mc_likes · mc_follows · mc_posts</text>
+
+    <rect x="688" y="718" width="280" height="128" rx="16" class="card"/>
+    <text x="708" y="748" class="pink tiny mono">03 · AUDIO</text>
+    <text x="708" y="772" class="white" style="font-size:14px;font-weight:800">Web Audio API</text>
+    <text x="708" y="794" class="muted tiny">Генеративный бит по BPM,</text>
+    <text x="708" y="810" class="muted tiny">AnalyserNode → canvas спектр</text>
+    <text x="708" y="832" class="faint tiny">kick · snare · hat · bass · keys</text>
+
+    <rect x="1004" y="718" width="280" height="128" rx="16" class="card"/>
+    <text x="1024" y="748" class="gold tiny mono">04 · DATA</text>
+    <text x="1024" y="772" class="white" style="font-size:14px;font-weight:800">data.js → API</text>
+    <text x="1024" y="794" class="muted tiny">8 рэперов · 12 треков ·</text>
+    <text x="1024" y="810" class="muted tiny">5 постов · 4 плейлиста · баттлы</text>
+    <text x="1024" y="832" class="faint tiny">контракт готов к REST/GraphQL</text>
+
+    <rect x="1320" y="718" width="224" height="128" rx="16" class="card"/>
+    <text x="1340" y="748" class="cyan tiny mono">05 · DEPLOY</text>
+    <text x="1340" y="772" class="white" style="font-size:14px;font-weight:800">GitHub Pages</text>
+    <text x="1340" y="794" class="muted tiny">CI workflow, HTTPS, CDN,</text>
+    <text x="1340" y="810" class="muted tiny">нулевой билд-тайм</text>
+    <text x="1340" y="832" class="faint tiny">main → pages</text>
+
+    <g stroke="#3a3a4e" stroke-width="1.4" fill="none">
+      <path d="M336 782 H364"/><path d="M652 782 H680"/><path d="M968 782 H996"/><path d="M1284 782 H1312"/>
+    </g>
+    <g fill="#ffd60a">
+      <path d="M364 782 l-8 -4 v8 z"/><path d="M680 782 l-8 -4 v8 z"/><path d="M996 782 l-8 -4 v8 z"/><path d="M1312 782 l-8 -4 v8 z"/>
+    </g>
+  </g>
+
+  <!-- Signals / metrics -->
+  <g class="sans">
+    <text x="56" y="898" class="muted cap">СИГНАЛЫ КАЧЕСТВА</text>
+    <rect x="56" y="914" width="1488" height="76" rx="16" class="card"/>
+    <g>
+      <text x="84" y="946" class="gold" style="font-size:20px;font-weight:900">100</text>
+      <text x="84" y="966" class="faint tiny">Lighthouse a11y target</text>
+      <line x1="284" y1="930" x2="284" y2="976" stroke="#2a2a3c"/>
+      <text x="312" y="946" class="gold" style="font-size:20px;font-weight:900">0</text>
+      <text x="312" y="966" class="faint tiny">зависимостей / сборки</text>
+      <line x1="512" y1="930" x2="512" y2="976" stroke="#2a2a3c"/>
+      <text x="540" y="946" class="gold" style="font-size:20px;font-weight:900">33⅓</text>
+      <text x="540" y="966" class="faint tiny">RPM винила</text>
+      <line x1="700" y1="930" x2="700" y2="976" stroke="#2a2a3c"/>
+      <text x="728" y="946" class="gold" style="font-size:20px;font-weight:900">12</text>
+      <text x="728" y="966" class="faint tiny">треков в демо-каталоге</text>
+      <line x1="944" y1="930" x2="944" y2="976" stroke="#2a2a3c"/>
+      <text x="972" y="946" class="gold" style="font-size:20px;font-weight:900">5</text>
+      <text x="972" y="966" class="faint tiny">продуктовых экранов</text>
+      <line x1="1140" y1="930" x2="1140" y2="976" stroke="#2a2a3c"/>
+      <text x="1168" y="946" class="gold" style="font-size:20px;font-weight:900">1</text>
+      <text x="1168" y="966" class="faint tiny">общий винил-движок</text>
+      <line x1="1330" y1="930" x2="1330" y2="976" stroke="#2a2a3c"/>
+      <text x="1358" y="946" class="gold" style="font-size:20px;font-weight:900">∞</text>
+      <text x="1358" y="966" class="faint tiny">треков благодаря синтезу</text>
+    </g>
+  </g>
+
+  <g class="sans">
+    <line x1="56" y1="1022" x2="1544" y2="1022" stroke="#2a2a3c"/>
+    <text x="56" y="1044" class="faint tiny">BRODYAGO MC · Казань · сделано как продукт бигтеха, звучит как андеграунд</text>
+    <text x="1544" y="1044" text-anchor="end" class="faint tiny mono">mister-brodyago.github.io/MCbrodyago</text>
+  </g>
+</svg>

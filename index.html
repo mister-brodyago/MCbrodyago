@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRODYAGO — соцсеть для рэперов | Музыка, лента, баттлы, винил</title>
+<meta name="description" content="BRODYAGO — веб-приложение для рэперов: соцсеть, прослушивание музыки, чарты, баттлы и виниловый проигрыватель с анимациями.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к контенту</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#feed" data-nav="feed" aria-label="BRODYAGO — на главную">
+      <span class="logo-disc" aria-hidden="true"><span class="logo-disc-label"></span></span>
+      <span class="logo-text">BRODYAGO<em>MC</em></span>
+    </a>
+    <div class="search" role="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="Треки, рэперы, плейлисты…" aria-label="Поиск по трекам и рэперам">
+      <kbd>/</kbd>
+    </div>
+    <nav class="topnav" aria-label="Основная навигация">
+      <button data-nav="feed" class="active">Лента</button>
+      <button data-nav="music">Музыка</button>
+      <button data-nav="charts">Чарты</button>
+      <button data-nav="battles">Баттлы</button>
+      <button data-nav="artists">Рэперы</button>
+    </nav>
+    <div class="top-actions">
+      <button id="uploadBtn" class="btn btn-gold">＋ Загрузить трек</button>
+      <button id="notifBtn" class="icon-btn" aria-label="Уведомления">🔔<span class="dot" id="notifDot"></span></button>
+      <button class="avatar avatar-me" id="meBtn" aria-label="Мой профиль" title="Мой профиль">М</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Левая колонка -->
+  <aside class="side side-left">
+    <nav class="side-nav" aria-label="Разделы">
+      <button data-nav="feed" class="active"><span>🏠</span> Лента</button>
+      <button data-nav="music"><span>🎧</span> Музыка</button>
+      <button data-nav="charts"><span>📈</span> Чарты</button>
+      <button data-nav="battles"><span>⚔️</span> Баттлы</button>
+      <button data-nav="artists"><span>🎤</span> Рэперы</button>
+    </nav>
+    <section class="panel">
+      <h3>Мои плейлисты</h3>
+      <div id="playlistList"></div>
+    </section>
+    <section class="panel panel-vinyl-mini">
+      <h3>Сейчас на виниле</h3>
+      <div class="mini-vinyl-row">
+        <div class="mini-vinyl"><span id="miniLabel"></span></div>
+        <div>
+          <strong id="miniTitle">—</strong>
+          <small id="miniArtist">Выберите трек</small>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block" id="goPlayerBtn">Открыть проигрыватель ↓</button>
+    </section>
+  </aside>
+
+  <!-- Центр -->
+  <main id="main" class="main">
+    <!-- Виниловый проигрыватель -->
+    <section class="turntable panel" id="turntable" aria-label="Виниловый проигрыватель">
+      <div class="tt-head">
+        <div>
+          <p class="eyebrow">ВИНИЛОВЫЙ ПРОИГРЫВАТЕЛЬ · 33⅓ RPM</p>
+          <h1 id="npTitle">Восток</h1>
+          <p class="np-artist" id="npArtist">MC Brodyago</p>
+        </div>
+        <div class="tt-badges">
+          <span class="badge" id="npBpm">92 BPM</span>
+          <span class="badge" id="npGenre">Бум-бэп</span>
+          <span class="badge badge-live" id="npState">⏸ Пауза</span>
+        </div>
+      </div>
+
+      <div class="tt-body">
+        <div class="deck">
+          <div class="platter">
+            <div class="disc" id="disc" title="Тяните, чтобы скретчить" role="slider" aria-label="Виниловый диск. Тяните для скретча" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="grooves"></div>
+              <div class="label"><span class="label-emoji" id="labelEmoji">🌅</span><span class="label-title" id="labelTitle">ВОСТОК</span><span class="label-sub">BRODYAGO · 33⅓</span></div>
+              <div class="spindle"></div>
+              <div class="sheen"></div>
+            </div>
+            <div class="tonearm" aria-hidden="true">
+              <div class="tonearm-pivot"></div>
+              <div class="tonearm-bar"><div class="needle"></div></div>
+            </div>
+          </div>
+          <div class="deck-hint">💡 Тяните диск — скретч · Клик — play/пауза · Пробел — play/пауза</div>
+          <canvas id="viz" width="640" height="120" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="tt-controls">
+          <div class="progress-wrap">
+            <span id="curTime">0:00</span>
+            <input type="range" id="progress" min="0" max="1000" value="0" aria-label="Прогресс трека">
+            <span id="durTime">3:24</span>
+          </div>
+          <div class="transport">
+            <button class="tbtn" id="shuffleBtn" aria-label="Перемешать" aria-pressed="false">🔀</button>
+            <button class="tbtn" id="prevBtn" aria-label="Предыдущий трек">⏮</button>
+            <button class="tbtn tbtn-main" id="playBtn" aria-label="Играть или пауза">▶</button>
+            <button class="tbtn" id="nextBtn" aria-label="Следующий трек">⏭</button>
+            <button class="tbtn" id="repeatBtn" aria-label="Повтор" aria-pressed="false">🔁</button>
+          </div>
+          <div class="vol-row">
+            <span aria-hidden="true">🔈</span>
+            <input type="range" id="volume" min="0" max="100" value="80" aria-label="Громкость">
+            <span aria-hidden="true">🔊</span>
+            <button class="btn btn-ghost" id="likeBtn" aria-pressed="false">🤍 0</button>
+            <button class="btn btn-ghost" id="repostBtn">🔁 Репост</button>
+          </div>
+          <div class="lyrics" id="lyricsBox" aria-live="polite"></div>
+          <div class="queue-box">
+            <h4>Очередь <span id="queueCount"></span></h4>
+            <ol id="queueList"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сторис -->
+    <section class="stories" id="stories" aria-label="Сторис рэперов"></section>
+
+    <!-- Представления -->
+    <section id="view-feed" class="view">
+      <div class="composer panel">
+        <div class="avatar avatar-me">М</div>
+        <input id="composerInput" type="text" placeholder="Что нового в хип-хопе? Напишите пост…" aria-label="Новый пост">
+        <button class="btn btn-gold" id="postBtn">Опубликовать</button>
+      </div>
+      <div class="feed-head">
+        <h2>Лента</h2>
+        <div class="tabs" role="tablist" aria-label="Фильтр ленты">
+          <button class="tab active" data-feed="all" role="tab">Все</button>
+          <button class="tab" data-feed="crew" role="tab">Liked by your crew</button>
+          <button class="tab" data-feed="trending" role="tab">Trending Trackwall</button>
+        </div>
+      </div>
+      <div id="feedList"></div>
+    </section>
+
+    <section id="view-music" class="view hidden">
+      <div class="section-head">
+        <div><h2>Музыка</h2><p>Каталог, поиск и фильтры по жанрам и настроению</p></div>
+        <div class="filters">
+          <select id="genreFilter" aria-label="Жанр"><option value="">Все жанры</option></select>
+          <select id="moodFilter" aria-label="Настроение"><option value="">Любое настроение</option></select>
+          <select id="sortFilter" aria-label="Сортировка">
+            <option value="plays">Сначала популярные</option>
+            <option value="likes">Сначала лайки</option>
+            <option value="title">По алфавиту</option>
+          </select>
+        </div>
+      </div>
+      <div id="trackList" class="track-list"></div>
+    </section>
+
+    <section id="view-charts" class="view hidden">
+      <div class="section-head"><div><h2>Чарты</h2><p>Топ треков и рэперов недели</p></div></div>
+      <div class="charts-grid">
+        <div class="panel"><h3>🏆 Топ-10 треков</h3><ol id="topTracks" class="chart-list"></ol></div>
+        <div class="panel"><h3>🎤 Топ рэперов</h3><ol id="topArtists" class="chart-list"></ol></div>
+      </div>
+    </section>
+
+    <section id="view-battles" class="view hidden">
+      <div class="section-head"><div><h2>Баттлы</h2><p>Голосуйте за трек — победитель попадёт в чарт недели</p></div></div>
+      <div id="battleList"></div>
+    </section>
+
+    <section id="view-artists" class="view hidden">
+      <div class="section-head"><div><h2>Рэперы</h2><p>Подписывайтесь, слушайте и репостите</p></div></div>
+      <div id="artistGrid" class="artist-grid"></div>
+    </section>
+  </main>
+
+  <!-- Правая колонка -->
+  <aside class="side side-right">
+    <section class="panel">
+      <h3>👥 Liked by your crew</h3>
+      <ul id="crewList" class="crew-list"></ul>
+    </section>
+    <section class="panel">
+      <h3>📈 Trending Trackwall</h3>
+      <ol id="trendList" class="trend-list"></ol>
+    </section>
+    <section class="panel">
+      <h3>✨ Suggested follows</h3>
+      <div id="suggestList"></div>
+    </section>
+    <section class="panel panel-about">
+      <h3>О BRODYAGO</h3>
+      <p>Соцсеть для рэперов: лента, музыка, баттлы и винил. Сделано с ❤️ в Казани.</p>
+      <p><a href="docs/blueprint.svg">Картинка проекта →</a><br><a href="docs/PROJECT.md">Анализ и blueprint →</a></p>
+    </section>
+  </aside>
+</div>
+
+<!-- Нижний плеер -->
+<footer class="playerbar" aria-label="Мини-плеер">
+  <div class="pb-track">
+    <div class="pb-cover" id="pbCover">🌅</div>
+    <div class="pb-meta"><strong id="pbTitle">Восток</strong><small id="pbArtist">MC Brodyago</small></div>
+  </div>
+  <div class="pb-controls">
+    <button class="tbtn" id="pbPrev" aria-label="Назад">⏮</button>
+    <button class="tbtn tbtn-main" id="pbPlay" aria-label="Играть или пауза">▶</button>
+    <button class="tbtn" id="pbNext" aria-label="Вперёд">⏭</button>
+  </div>
+  <div class="pb-progress"><span id="pbCur">0:00</span><input type="range" id="pbProgress" min="0" max="1000" value="0" aria-label="Прогресс"><span id="pbDur">3:24</span></div>
+  <button class="btn btn-ghost" id="pbUp">↑ Винил</button>
+</footer>
+
+<!-- Модалка загрузки -->
+<div class="modal hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="uploadClose" aria-label="Закрыть">✕</button>
+    <h2 id="uploadTitle">Загрузить трек</h2>
+    <p class="muted">Трек появится в каталоге и ленте. Бит сгенерируется автоматически под ваш BPM.</p>
+    <label>Название <input id="upTitle" type="text" placeholder="Например: Новый фристайл"></label>
+    <label>Артист <select id="upArtist"></select></label>
+    <label>Жанр <select id="upGenre"><option>Хип-хоп</option><option>Бум-бэп</option><option>Трап</option><option>Фристайл</option><option>R&B</option><option>Дрилл</option><option>Джаз-рэп</option><option>Ло-фай</option></select></label>
+    <label>Настроение <select id="upMood"><option>Энергия</option><option>Ночь</option><option>Мотивация</option><option>Ностальгия</option><option>Дерзость</option><option>Меланхолия</option><option>Искренность</option></select></label>
+    <label>BPM <input id="upBpm" type="number" min="60" max="180" value="95"></label>
+    <label>Эмодзи-обложка <input id="upEmoji" type="text" maxlength="2" value="🎤"></label>
+    <button class="btn btn-gold btn-block" id="upSubmit">Опубликовать трек</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
