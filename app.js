@@ -172,7 +172,9 @@
     setAccent(tr.hue);
     $("#npTitle").textContent = tr.title; $("#npArtist").textContent = a.name;
     $("#npBpm").textContent = tr.bpm + " BPM"; $("#npGenre").textContent = tr.genres[0] || "";
-    $("#labelEmoji").textContent = tr.emoji; $("#labelTitle").textContent = tr.title.toUpperCase();
+    $("#labelEmoji").textContent = tr.emoji;
+    $("#labelTitle").textContent = tr.title.toUpperCase();
+    $("#labelTitle").title = tr.title;
     $("#miniLabel").style.background = hueColor(tr.hue);
     $("#miniTitle").textContent = tr.title; $("#miniArtist").textContent = a.name;
     $("#pbCover").textContent = tr.emoji; $("#pbCover").style.cssText = coverStyle(tr.hue);

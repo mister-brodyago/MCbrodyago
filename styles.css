@@ -84,7 +84,7 @@ body.playing .mini-vinyl{animation-play-state:running}
 .turntable{overflow:hidden;position:relative}
 .turntable::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px 260px at 30% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%)}
 .tt-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
-.tt-head h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05}
+.tt-head h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;overflow-wrap:anywhere}
 .np-artist{margin:6px 0 0;color:var(--muted);font-size:18px}
 .tt-badges{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 .badge{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
@@ -97,7 +97,7 @@ body.playing .mini-vinyl{animation-play-state:running}
 .grooves{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.09) 0 1px,rgba(0,0,0,.5) 1px 3px);-webkit-mask:radial-gradient(circle,transparent 0 26%,#000 27% 100%);mask:radial-gradient(circle,transparent 0 26%,#000 27% 100%)}
 .label{position:absolute;inset:26%;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#111;text-align:center;padding:6px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
 .label-emoji{font-size:clamp(20px,4vw,34px);line-height:1}
-.label-title{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(10px,1.6vw,15px);letter-spacing:.04em}
+.label-title{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(10px,1.6vw,15px);letter-spacing:.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .label-sub{font-size:9px;font-weight:800;letter-spacing:.14em;opacity:.75}
 .spindle{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#d7d7e0;border:2px solid #555;z-index:3}
 .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,transparent 0deg,rgba(255,255,255,.14) 28deg,transparent 70deg,transparent 180deg,rgba(255,255,255,.08) 215deg,transparent 260deg)}
