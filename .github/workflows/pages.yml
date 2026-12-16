@@ -38,10 +38,10 @@ jobs:
           cp index.html styles.css app.js data.js favicon.svg .nojekyll _site/
           cp docs/PROJECT.md docs/blueprint.svg _site/docs/
 
+      # Pages включается один раз в Settings → Pages → Source: GitHub Actions.
+      # У GITHUB_TOKEN нет administration:write, поэтому авто-включение невозможно.
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
