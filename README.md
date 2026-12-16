@@ -82,7 +82,9 @@ scripts/check.mjs       статическая проверка: файлы, id,
 
 ## Деплой
 
-Каждый пуш в `main` запускает `.github/workflows/pages.yml`: проверяет статические файлы (`node --check`), собирает `_site`, публикует на GitHub Pages.
+Каждый пуш в `main` запускает `.github/workflows/pages.yml`: проверяет статические файлы (`node --check`, `scripts/check.mjs`), собирает `_site`, публикует на GitHub Pages.
+
+**Первый запуск:** в [Settings → Pages](https://github.com/mister-brodyago/MCbrodyago/settings/pages) выберите **Source → GitHub Actions** (один клик). После этого workflow публикует сайт на [mister-brodyago.github.io/MCbrodyago](https://mister-brodyago.github.io/MCbrodyago/).
 
 ## Приватность и ограничения
 
